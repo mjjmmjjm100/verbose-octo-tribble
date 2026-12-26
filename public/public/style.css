@@ -1,0 +1,65 @@
+* { margin:0; padding:0; box-sizing:border-box; user-select:none; -webkit-user-select:none; }
+html, body { width:100%; height:100%; overflow:hidden; background:#111; font-family:sans-serif; touch-action:none; }
+canvas { display:block; }
+.screen {
+  position:fixed; inset:0; background:rgba(10,15,20,0.95); color:#fff;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:20; padding:20px;
+}
+.hidden { display:none !important; }
+input, button, select {
+  font-size:16px; padding:11px 14px; border-radius:6px; border:1px solid #555;
+  background:#222; color:#fff; width:240px; text-align:center;
+}
+button { background:#2563eb; border:none; font-weight:bold; }
+button:active { background:#1d4ed8; }
+.row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.row button, .row input { width:auto; }
+.class-btn.active { background:#16a34a; }
+#hud {
+  position:fixed; inset:0; pointer-events:none; z-index:10; color:#fff;
+  font-size:14px; text-shadow:0 1px 2px #000;
+}
+#topinfo {
+  position:absolute; top:10px; left:10px; background:rgba(0,0,0,0.45);
+  padding:6px 10px; border-radius:6px; line-height:1.5; max-width:70%;
+}
+#killlog {
+  position:absolute; top:10px; right:10px; max-width:42%; text-align:right;
+  background:rgba(0,0,0,0.35); padding:6px 8px; border-radius:6px; font-size:12px;
+}
+#crosshair {
+  position:absolute; left:50%; top:50%; width:18px; height:18px;
+  transform:translate(-50%,-50%); pointer-events:none;
+}
+#crosshair::before, #crosshair::after {
+  content:''; position:absolute; background:#fff;
+}
+#crosshair::before { left:8px; top:0; width:2px; height:18px; }
+#crosshair::after { top:8px; left:0; height:2px; width:18px; }
+#joystick {
+  position:absolute; left:22px; bottom:26px; width:126px; height:126px;
+  border-radius:50%; background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.35);
+  pointer-events:auto; touch-action:none;
+}
+#stick {
+  position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px;
+  border-radius:50%; background:rgba(255,255,255,0.55); pointer-events:none;
+}
+#actions {
+  position:absolute; right:14px; bottom:22px; display:grid;
+  grid-template-columns: repeat(2, auto); gap:8px;
+  pointer-events:auto; align-items:end; justify-items:end;
+}
+#actions button {
+  width:auto; min-width:78px; padding:11px 10px; border-radius:10px;
+  background:rgba(220,38,38,0.88); font-size:14px;
+}
+#reloadBtn { background:rgba(202,138,4,0.92); }
+#weaponBtn { background:rgba(126,34,206,0.9); }
+#tankBtn { background:rgba(37,99,235,0.92); }
+#classBtn { background:rgba(22,163,74,0.92); }
+#respawnBox {
+  position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:30;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#fff;
+}
+#statusMsg, #roomTip { color:#fca5a5; min-height:20px; font-size:14px; }
