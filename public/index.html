@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>网页联机3D枪战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginScreen" class="screen">
+  <h2>网页联机3D枪战</h2>
+  <input id="usernameInput" placeholder="输入用户名" maxlength="12">
+  <input id="passwordInput" type="password" placeholder="输入密码" maxlength="16">
+  <button id="loginBtn">登录 / 注册</button>
+  <div id="statusMsg"></div>
+</div>
+
+<div id="lobbyScreen" class="screen hidden">
+  <h3>选择职业</h3>
+  <div class="row" id="classRow">
+    <button class="class-btn active" data-cls="infantry">步兵(步枪/狙击)</button>
+    <button class="class-btn" data-cls="at">反坦克兵(RPG)</button>
+    <button class="class-btn" data-cls="tanker">坦克兵(坦克)</button>
+  </div>
+  <h3>房间</h3>
+  <div class="row">
+    <button id="createRoomBtn">创建房间</button>
+  </div>
+  <div class="row">
+    <input id="roomCodeInput" placeholder="输入5位房间码" maxlength="5">
+    <button id="joinRoomBtn">加入房间</button>
+  </div>
+  <div id="roomTip"></div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="topinfo"></div>
+  <div id="killlog"></div>
+  <div id="crosshair"></div>
+  <div id="joystick"><div id="stick"></div></div>
+  <div id="actions">
+    <button id="fireBtn">开火</button>
+    <button id="reloadBtn">换弹</button>
+    <button id="weaponBtn">换武器</button>
+    <button id="classBtn">换职业</button>
+    <button id="tankBtn" class="hidden">上坦克</button>
+  </div>
+</div>
+
+<div id="respawnBox" class="hidden">
+  <h2>你已阵亡</h2>
+  <div class="row" id="respawnClassRow">
+    <button class="class-btn active" data-cls="infantry">步兵</button>
+    <button class="class-btn" data-cls="at">反坦克兵</button>
+    <button class="class-btn" data-cls="tanker">坦克兵</button>
+  </div>
+  <button id="respawnBtn">选好职业复活</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
